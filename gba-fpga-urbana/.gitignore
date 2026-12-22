@@ -1,0 +1,52 @@
+# FPGA/Vivado outputs and project state
+*.jou
+*.log
+*.str
+*.wdb
+*.vcd
+*.vvp
+*.bit
+*.bin
+*.mcs
+*.ltx
+*.dcp
+*.xsa
+*.xpr
+*.xci
+*.bd
+*.hwdef
+*.ltx
+*.backup
+*.bak
+.Xil/
+*.cache/
+*.gen/
+*.hw/
+*.ip_user_files/
+*.runs/
+*.sim/
+*.srcs/
+*.sdk/
+*.vitis/
+build/
+# Firmware workspace/build output
+.metadata/
+Debug/
+Release/
+*.elf
+*.o
+*.a
+*.map
+# Firmware and ROM data supplied locally
+*.gba
+*.rom
+*.sav
+*.img
+rtl/core/gba_bios.vhd
+# Local board/project data (review permissions separately)
+local/
+# Editor / OS
+.DS_Store
+Thumbs.db
+.vscode/
+__pycache__/
