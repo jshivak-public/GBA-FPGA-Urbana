@@ -2,7 +2,23 @@
 
 A mixed-language FPGA port of the open-source Game Boy Advance hardware core from [MiSTer](https://github.com/MiSTer-devel/GBA_MiSTer) to the Urbana board (Xilinx Spartan-7). This project adapts the existing emulation core to the board's memory, display, input, and audio peripherals rather than implementing the GBA CPU and GPU from scratch.
 
-**ECE 385 final project · James Shivak and Jivesh · University of Illinois Urbana-Champaign · Fall 2026**
+<p align="center"><img src="https://raw.githubusercontent.com/jshivak-public/james-shivak-portfolio/main/public/projects/gba/setup.webp" alt="Urbana FPGA and keyboard connected to an HDMI monitor during the original hardware demo" width="760"></p>
+
+*Original hardware demonstration. This repository is a reorganized source snapshot, not a ready-to-flash project.*
+
+[Hardware demo and engineering write-up](https://james-shivak-portfolio.vercel.app) · [Architecture](docs/architecture.md) · [Build guide](docs/build.md)
+
+## Reported implementation results
+
+| Metric | Original Vivado report / design result |
+|---|---|
+| LUT reduction | 44.5% (reported relative to the pre-optimization design) |
+| Final LUT / BRAM utilization | 80.41% / 89.33% |
+| Framebuffer storage | 18 → 9 bits per pixel |
+| Worst setup slack | +0.002 ns (very small timing margin) |
+| Estimated on-chip power | 1.425 W, low-confidence estimate, not measured board power |
+
+These figures describe the original project, as documented in the engineering portfolio and its report images. They are not fresh synthesis results for this repository.
 
 ## Engineering highlights
 
@@ -36,9 +52,13 @@ flowchart LR
     CORE --> AUDIO["Stereo audio modulator"]
 ```
 
-The provided source is the Urbana integration and adapted core from our course submission. See [architecture notes](docs/architecture.md) for the memory transactions and clocking details.
+The provided source is the Urbana integration and adapted core from the original project submission. See [architecture notes](docs/architecture.md) for the memory transactions and clocking details.
 
 ## Code walkthrough
+
+<p align="center"><img src="https://raw.githubusercontent.com/jshivak-public/james-shivak-portfolio/main/public/projects/gba/ddr-write.png" alt="Original Vivado waveform showing DDR3 byte-mask and write transaction behavior" width="760"></p>
+
+*Original DDR3 masked-write simulation.*
 
 Start here to review the port-specific engineering:
 
